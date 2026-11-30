@@ -2,6 +2,8 @@ import random
 from Node import Node
 from DFS import find_dfs, find_most_treasure_dfs, find_most_mystery_dfs, find_safest_dfs, find_most_dangerous_dfs
 from BFS import find_bfs, find_most_treasure_bfs, find_most_mystery_bfs, find_safest_bfs, find_most_dangerous_bfs
+import time
+
 # The flow is 8x12 grid and adding nodes -> add edges -> add type
 
 
@@ -152,12 +154,19 @@ for node in nodes:
     print(node.ID, "->", node.connected)
 
 print("\nBFS here")
+start = time.perf_counter()
 print(f"BFS | Most Treasure: {find_most_treasure_bfs(nodes, 12)}")
 print(f"BFS | Most Mystery: {find_most_mystery_bfs(nodes, 12)}")
 print(f"BFS | Safest: {find_safest_bfs(nodes, 12)}")
 print(f"BFS | Most Dangerous: {find_most_dangerous_bfs(nodes, 12)}")
+end = time.perf_counter()
+print("BFS | Elapsed:", end - start, "seconds")
+
 print("\nDFS here")
+start2 = time.perf_counter()
 print(f"DFS | Most Treasure: {find_most_treasure_dfs(nodes, 12)}")
 print(f"DFS | Most Mystery: {find_most_mystery_dfs(nodes, 12)}")
 print(f"DFS | Safest: {find_safest_dfs(nodes, 12)}")
 print(f"DFS | Most Dangerous: {find_most_dangerous_dfs(nodes, 12)}")
+end2 = time.perf_counter()
+print("DFS | Elapsed:", end2 - start2, "seconds")
