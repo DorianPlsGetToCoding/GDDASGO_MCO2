@@ -7,6 +7,6 @@ class Node:
 		self.type = ""
         
 	def addtoConnected(self, targetID):
-	    if targetID in self.connected:
-	        return
-	    self.connected.append(targetID)
+		if targetID in self.connected:
+			return
+		self.connected.append(targetID)
