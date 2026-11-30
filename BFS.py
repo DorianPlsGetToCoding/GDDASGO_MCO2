@@ -1,4 +1,4 @@
-from map_test import test_nodes
+from MapSample import test_nodes
 from copy import copy, deepcopy
 
 def find_most_treasure_bfs(nodes, height):
